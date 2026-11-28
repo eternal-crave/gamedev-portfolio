@@ -38,6 +38,8 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
 .top .name { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; text-decoration: none; }
 .top nav { display: flex; gap: 24px; font-size: 15px; font-weight: 500; }
 .top nav a { text-decoration: none; }
+/* Taller tap area (about 45px) without moving the layout. */
+.top a { padding: 11px 0; margin: -11px 0; }
 .top a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Intro */
@@ -47,7 +49,24 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
 h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px, 6.6vw, 98px); line-height: 0.98; letter-spacing: -0.04em; max-width: 12.5ch; }
 .lede { grid-column: 9 / span 4; margin: 0; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; color: var(--muted); }
 
-/* Timesheet */
+/* Game index: one row per game, in that game's colours */
+.index { list-style: none; margin: clamp(48px, 6vw, 88px) 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.ix { display: grid; grid-template-columns: 28px 112px minmax(0, 1.3fr) minmax(0, 1fr) auto; align-items: center; column-gap: clamp(14px, 2.2vw, 32px); padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ix--scoot { --c: var(--scoot-bg); --c-ink: var(--ink); --pos: 50% 50%; }
+.ix--uq { --c: var(--uq-bg); --c-ink: var(--uq-lamp); --pos: 50% 50%; }
+.ix--peak { --c: var(--peak-bg); --c-ink: var(--ink); --pos: 50% 55%; }
+.ix-num { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ix-thumb { display: block; padding: 5px; border-radius: 10px; background: var(--c); }
+.ix-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: var(--pos); border-radius: 6px; }
+.ix-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ix-name { font-weight: 800; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.15; letter-spacing: -0.025em; text-decoration: none; }
+.ix-name:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ix-genre, .ix-tech { color: var(--muted); }
+.ix-play { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 16px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--c); color: var(--c-ink); font-weight: 700; font-size: 15px; text-decoration: none; transition: transform 0.15s ease; }
+.ix--uq .ix-play { border-color: var(--uq-bg); }
+.ix-play svg { width: 12px; height: 12px; flex: none; }
+.ix-play:hover { transform: translateY(-1px); }
+.ix-play:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 /* Games */
 .game { padding: clamp(64px, 9vw, 136px) 0; background: var(--bg); color: var(--fg, var(--ink)); }
@@ -113,15 +132,26 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 @media (max-width: 860px) {
   h1, .lede { grid-column: 1 / -1; }
   .game-text, .game-media, .game--flip .game-text, .game--flip .game-media { grid-column: 1 / -1; order: 0; }
-  .game-grid { row-gap: 44px; }
+  /* One column: show the screenshots right after Play, before the Tech and AI rows.
+     The text block's children join the column so the media can slot in between. */
+  .game-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .game-text { display: contents; }
+  .game-meta { order: 1; }
+  .game-title { order: 2; }
+  .pitch { order: 3; }
+  .actions { order: 4; }
+  .game-media, .game--flip .game-media { order: 5; margin-top: 44px; }
+  .spec { order: 6; }
   .about h2, .about-body { grid-column: 1 / -1; }
 }
 
 @media (max-width: 720px) {
   .spec div { grid-template-columns: 1fr; gap: 4px; }
+  .ix { grid-template-columns: 84px minmax(0, 1fr) auto; column-gap: 14px; padding: 12px 0; }
+  .ix-num, .ix-tech { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .play, .btn { transition: none; }
+  .play, .btn, .ix-play { transition: none; }
   .shot { animation: none; }
 }
