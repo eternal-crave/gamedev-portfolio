@@ -33,6 +33,7 @@
 <a class="name" href="./">Davit Khudaverdyan</a>
 <nav aria-label="Main">
 <a href="#games">Games</a>
+<a href="#unity">Unity</a>
 <a href="#about">About</a>
 <a href="https://www.linkedin.com/in/khudaverdyan-davit/">LinkedIn</a>
 <button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10h2.2M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -146,6 +147,99 @@
 </section>
 </div>
 
+<section class="wrap unity" id="unity" aria-labelledby="unity-title">
+<div class="unity-head">
+<h2 id="unity-title">Unity, in code you can read</h2>
+<p class="lede">The browser games above are private, but these three Unity projects are public on GitHub. I wrote two of them without AI, so you can see how I structure code myself. At work, on Idle Sword Hero, we used DDD and code reviews so the agents' code stayed in shape.</p>
+</div>
+
+<article class="repo repo--ahl" aria-labelledby="ahl-title">
+<div class="repo-text">
+<p class="repo-meta small"><span>01</span><span>Unity 6 · VContainer · R3</span><span class="made">Partly written with AI agents</span></p>
+<h3 class="repo-title" id="ahl-title">AH-Light</h3>
+<p class="repo-pitch">A first-person horror game: looping corridors, a torch, and enemies that patrol, chase and get stunned.</p>
+<ol class="decisions">
+<li><b>The state machine gets its states from the container.</b><p>Each game state is registered once in the bootstrap scope, and the machine collects them all. Adding a state never touches the machine, and every move is typed: Enter&lt;GameplayState&gt;().</p><a class="file" href="https://github.com/eternal-crave/ah-light/blob/main/Assets/_Project/Scripts/Runtime/StateMachine/GameStateMachine.cs">GameStateMachine.cs</a></li>
+<li><b>One scope for the session, one for the level.</b><p>The bootstrap scene keeps the state machine, input and the player. The level scene brings its own scope with the spawner, enemy factory and pool, so a restart rebuilds the level and nothing else.</p><a class="file" href="https://github.com/eternal-crave/ah-light/blob/main/Assets/_Project/Scripts/Runtime/InjectionBase/LevelLifetimeScope.cs">LevelLifetimeScope.cs</a></li>
+<li><b>Death reaches the game flow as an event.</b><p>The death handler publishes a restart request on the message hub; the gameplay state hears it and moves to Restart. The player code never sees the state machine.</p><a class="file" href="https://github.com/eternal-crave/ah-light/blob/main/Assets/_Project/Scripts/Runtime/Player/PlayerDeathHandler.cs">PlayerDeathHandler.cs</a></li>
+</ol>
+<div class="repo-actions">
+<a class="btn btn--line" href="https://github.com/eternal-crave/ah-light"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>AH-Light on GitHub</a>
+</div>
+</div>
+<figure class="repo-visual">
+<div class="diagram-box">
+<div class="flow" style="width:284px;height:424px" role="img" aria-label="Game flow: BootstrapState starts the game and goes to LoadingState, which adds the level scene, then to GameplayState. When the player dies, GameplayState goes to RestartState, which reloads the level and returns to GameplayState.">
+<svg class="edge" style="left:88px;top:64px" width="8" height="55" viewBox="0 0 8 55"><path d="M4 0V48"/><path class="head" d="M0 47L4 55L8 47Z"/></svg>
+<svg class="edge" style="left:88px;top:184px" width="8" height="55" viewBox="0 0 8 55"><path d="M4 0V48"/><path class="head" d="M0 47L4 55L8 47Z"/></svg>
+<svg class="edge edge--alert" style="left:88px;top:304px" width="8" height="55" viewBox="0 0 8 55"><path d="M4 0V48"/><path class="head" d="M0 47L4 55L8 47Z"/></svg>
+<svg class="edge" style="left:184px;top:388px" width="32" height="8" viewBox="0 0 32 8"><path d="M0 4H32"/></svg>
+<svg class="edge" style="left:212px;top:272px" width="8" height="120" viewBox="0 0 8 120"><path d="M4 0V120"/></svg>
+<svg class="edge" style="left:185px;top:268px" width="31" height="8" viewBox="0 0 31 8"><path d="M31 4H7"/><path class="head" d="M8 0L0 4L8 8Z"/></svg>
+<div class="node" style="top:0"><span><b>BootstrapState</b><small>starts the game</small></span></div>
+<div class="node" style="top:120px"><span><b>LoadingState</b><small>adds the level scene</small></span></div>
+<div class="node node--key" style="top:240px"><span><b>GameplayState</b><small>waits for a restart</small></span></div>
+<div class="node" style="top:360px"><span><b>RestartState</b><small>reloads the level</small></span></div>
+<span class="edge-label" style="left:104px;top:84px">load level</span>
+<span class="edge-label" style="left:104px;top:204px">scene loaded</span>
+<span class="edge-label edge-label--alert" style="left:104px;top:324px">player died</span>
+<span class="edge-label" style="left:228px;top:324px">reloaded</span>
+</div>
+</div>
+<figcaption class="caption">The game flow, as the four state classes hand over to each other. Colours from the game's own scene: fog, walls, the torch and the enemy's red eyes.</figcaption>
+</figure>
+</article>
+
+<article class="repo repo--cfe" aria-labelledby="cfe-title">
+<div class="repo-text">
+<p class="repo-meta small"><span>02</span><span>Unity · MVP · Newtonsoft JSON</span><span class="made">Written without AI</span></p>
+<h3 class="repo-title" id="cfe-title">Crave for Ecdysis</h3>
+<p class="repo-pitch">A skin catalog: browse collections page by page, unlock a random skin, pick one, and find it saved next time.</p>
+<ol class="decisions">
+<li><b>One generic presenter for every screen.</b><p>Presenter&lt;TModel, TView, TData&gt; does the wiring once: model changes redraw the view, and closing the view saves the model. A new screen writes only its model and view.</p><a class="file" href="https://github.com/eternal-crave/crave-for-ecdysis/blob/master/Assets/Scripts/Core/MVP/Presenter.cs">Presenter.cs</a></li>
+<li><b>Content in assets, progress in JSON.</b><p>Skins and collections are ScriptableObjects, edited in the Inspector. What the player unlocked and picked is saved apart from them, as JSON.</p><a class="file" href="https://github.com/eternal-crave/crave-for-ecdysis/blob/master/Assets/Scripts/Core/SaveSystem.cs">SaveSystem.cs</a></li>
+</ol>
+<div class="repo-actions">
+<a class="btn btn--line" href="https://github.com/eternal-crave/crave-for-ecdysis"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Crave for Ecdysis on GitHub</a>
+</div>
+</div>
+<figure class="repo-visual">
+<pre class="code" tabindex="0" role="region" aria-label="Presenter.cs"><code><span class="ln"><span class="kw">namespace</span> Core.MVP</span><span class="ln">{</span><span class="ln">    <span class="kw">public abstract class</span> Presenter&lt;TModel, TView, TData&gt;</span><span class="ln">        <span class="kw">where</span> TModel : IModel&lt;TData&gt;</span><span class="ln">        <span class="kw">where</span> TView : IView&lt;TData&gt;</span><span class="ln">        <span class="kw">where</span> TData : IData</span><span class="ln">    {</span><span class="ln">        <span class="kw">protected readonly</span> TModel Model;</span><span class="ln">        <span class="kw">protected readonly</span> TView View;</span><span class="ln"> </span><span class="ln">        <span class="kw">protected</span> Presenter(TModel model, TView view)</span><span class="ln">        {</span><span class="ln">            Model = model;</span><span class="ln">            View = view;</span><span class="ln hl">            model.OnDataChanged += View.UpdateView;</span><span class="ln hl">            view.OnViewClose += model.SaveData;</span><span class="ln">        }</span><span class="ln">    }</span><span class="ln">}</span></code></pre>
+<figcaption class="caption">Presenter.cs. The two marked lines are the contract every screen shares. The blue is the project's own camera background, Unity's default.</figcaption>
+</figure>
+</article>
+
+<article class="repo repo--pa" aria-labelledby="pa-title">
+<div class="repo-text">
+<p class="repo-meta small"><span>03</span><span>Unity · Zenject</span><span class="made">Written without AI</span></p>
+<h3 class="repo-title" id="pa-title">Phoenix Ash</h3>
+<p class="repo-pitch">A 2D top-down shooter: waves of enemies, and new weapons as your score climbs.</p>
+<ol class="decisions">
+<li><b>One pool per type, made on first use.</b><p>PoolManager keeps a pool for each type and builds it the first time it's asked, from that type's factory. A new pooled object needs only its factory.</p><a class="file" href="https://github.com/eternal-crave/phoenix-ash/blob/master/Assets/Scripts/Core/PoolSystem/PoolManager.cs">PoolManager.cs</a></li>
+<li><b>Weapons are assets.</b><p>Single-shot, rapid-fire and shotgun are ScriptableObject subclasses with one Shoot method, fed a bullet pool. A new weapon is a subclass and an asset, tuned in the Inspector.</p><a class="file" href="https://github.com/eternal-crave/phoenix-ash/blob/master/Assets/Scripts/Weapons/ScriptableWeaponsDeclaration/Weapon.cs">Weapon.cs</a></li>
+<li><b>All the wiring in one installer.</b><p>BootstrapInstaller binds the score, config, saves, factories, input, player, weapons and managers, so one file shows what the game depends on.</p><a class="file" href="https://github.com/eternal-crave/phoenix-ash/blob/master/Assets/Scripts/Installers/BootstrapInstaller.cs">BootstrapInstaller.cs</a></li>
+</ol>
+<div class="repo-actions">
+<a class="btn btn--line" href="https://github.com/eternal-crave/phoenix-ash"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Phoenix Ash on GitHub</a>
+</div>
+</div>
+<figure class="repo-visual">
+<div class="diagram-box">
+<div class="flow" style="width:272px;height:304px" role="img" aria-label="How a shot gets its bullet: ShotGunWeapon, a ScriptableObject, asks Pool of Bullet for an instance. When the pool is empty, it asks BulletFactory to instantiate a batch from the prefab.">
+<svg class="edge" style="left:88px;top:64px" width="8" height="55" viewBox="0 0 8 55"><path d="M4 0V48"/><path class="head" d="M0 47L4 55L8 47Z"/></svg>
+<svg class="edge" style="left:88px;top:184px" width="8" height="55" viewBox="0 0 8 55"><path d="M4 0V48"/><path class="head" d="M0 47L4 55L8 47Z"/></svg>
+<div class="node" style="top:0"><span><b>ShotGunWeapon</b><small>a ScriptableObject</small></span></div>
+<div class="node node--key" style="top:120px"><span><b>Pool&lt;Bullet&gt;</b><small>hands out free bullets</small></span></div>
+<div class="node" style="top:240px"><span><b>BulletFactory</b><small>instantiates the prefab</small></span></div>
+<span class="edge-label" style="left:104px;top:84px">GetObjectInstance()</span>
+<span class="edge-label" style="left:104px;top:204px">pool empty: make a batch</span>
+</div>
+</div>
+<figcaption class="caption">How a shot gets its bullet. PoolManager built that pool on first use, from the bullet's factory. White and charcoal, like the game's own sprites and UI.</figcaption>
+</figure>
+</article>
+</section>
+
 <section class="wrap about" id="about" aria-labelledby="about-title">
 <div class="about-grid">
 <h2 id="about-title">How I work</h2>
@@ -160,7 +254,7 @@
 
 <footer class="wrap">
 <div class="foot">
-<p class="foot-lead"><span>The games' source code is private.</span> <span>I'm happy to walk you through it on a call.</span></p>
+<p class="foot-lead"><span>The browser games' source is private.</span> <span>I'm happy to walk you through it on a call.</span></p>
 <div class="contact">
 <a class="btn" href="https://www.linkedin.com/in/khudaverdyan-davit/"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zM4.94 13.39V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.01-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.03h-.02l.02-.03V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z"/></svg>LinkedIn</a>
 <a class="btn btn--line" href="https://github.com/eternal-crave"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
