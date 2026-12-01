@@ -96,18 +96,25 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
 /* Top bar */
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding-top: 28px; padding-bottom: 28px; }
 .top .name { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; text-decoration: none; }
-.top nav { display: flex; align-items: center; gap: 24px; font-size: 15px; font-weight: 500; }
+.top nav { display: flex; align-items: center; gap: 24px; margin-left: auto; font-size: 15px; font-weight: 500; }
 .top nav a { text-decoration: none; }
 /* Taller tap area (about 45px) without moving the layout. */
 .top a { padding: 11px 0; margin: -11px 0; }
 .top a:hover { text-decoration: underline; text-underline-offset: 4px; }
-/* A tighter gap keeps all the links on one row on a 375px phone. */
-@media (max-width: 480px) { .top nav { gap: 16px; } }
-/* Theme button: a 44px tap target; negative margins keep the bar's height. */
-.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -12px -10px -12px -8px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
-.theme-toggle:hover { background: var(--line); }
-.theme-toggle:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
-.theme-toggle svg { width: 20px; height: 20px; }
+/* LinkedIn, GitHub and the theme button: 44px tap targets. The group's negative
+   margins keep the bar's height and line the last icon up with the page edge. */
+.top-actions { display: flex; align-items: center; gap: 2px; align-self: center; margin: -12px -10px -12px -8px; }
+.top .top-icon, .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+.top .top-icon:hover, .theme-toggle:hover { background: var(--line); }
+.top .top-icon:focus-visible, .theme-toggle:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; border-radius: 6px; }
+.top-icon svg, .theme-toggle svg { width: 20px; height: 20px; }
+/* Phones: the icons sit beside the name, the section links get the second row. */
+@media (max-width: 720px) {
+  /* The wider row gap keeps the icons' tap areas clear of the links below. */
+  .top { row-gap: 20px; }
+  .top-actions { order: 1; margin-left: auto; }
+  .top nav { order: 2; flex-basis: 100%; margin-left: 0; }
+}
 .theme-toggle .moon { display: var(--show-moon); }
 .theme-toggle .sun { display: var(--show-sun); }
 
