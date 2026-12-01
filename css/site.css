@@ -101,6 +101,8 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
 /* Taller tap area (about 45px) without moving the layout. */
 .top a { padding: 11px 0; margin: -11px 0; }
 .top a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* A tighter gap keeps all the links on one row on a 375px phone. */
+@media (max-width: 480px) { .top nav { gap: 16px; } }
 /* Theme button: a 44px tap target; negative margins keep the bar's height. */
 .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -12px -10px -12px -8px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
 .theme-toggle:hover { background: var(--line); }
