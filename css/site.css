@@ -12,6 +12,60 @@
   --uq-lamp: #ebc88e;
   --peak-bg: #e5b37f;
   --peak-sub: #4a3218;
+
+  --ink-hover: #000;
+  --scoot-fg: #141417;
+  --scoot-rule: rgba(20, 20, 23, 0.16);
+  --peak-fg: #141417;
+  --peak-rule: rgba(20, 20, 23, 0.2);
+  --uq-play-line: #141e28;
+  --show-moon: block;
+  --show-sun: none;
+  color-scheme: light;
+}
+
+/* Dark theme: follows the system unless the visitor picked light with the button
+   (data-theme="light"), or picked dark (data-theme="dark"). The two blocks hold the same
+   values. Each game keeps its own colours, darkened, so no section flashes bright. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #131316;
+    --ink: #ecece7;
+    --muted: #a3a3aa;
+    --line: #2d2d32;
+    --ink-hover: #fff;
+    --scoot-bg: #2a1f16;
+    --scoot-sub: #d9b38c;
+    --scoot-fg: #fbe3cb;
+    --scoot-rule: rgba(251, 227, 203, 0.16);
+    --peak-bg: #2b1d10;
+    --peak-sub: #e0a96c;
+    --peak-fg: #f6dfc3;
+    --peak-rule: rgba(246, 223, 195, 0.18);
+    --uq-play-line: rgba(235, 200, 142, 0.55);
+    --show-moon: none;
+    --show-sun: block;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #131316;
+  --ink: #ecece7;
+  --muted: #a3a3aa;
+  --line: #2d2d32;
+  --ink-hover: #fff;
+  --scoot-bg: #2a1f16;
+  --scoot-sub: #d9b38c;
+  --scoot-fg: #fbe3cb;
+  --scoot-rule: rgba(251, 227, 203, 0.16);
+  --peak-bg: #2b1d10;
+  --peak-sub: #e0a96c;
+  --peak-fg: #f6dfc3;
+  --peak-rule: rgba(246, 223, 195, 0.18);
+  --uq-play-line: rgba(235, 200, 142, 0.55);
+  --show-moon: none;
+  --show-sun: block;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -36,11 +90,18 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
 /* Top bar */
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding-top: 28px; padding-bottom: 28px; }
 .top .name { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; text-decoration: none; }
-.top nav { display: flex; gap: 24px; font-size: 15px; font-weight: 500; }
+.top nav { display: flex; align-items: center; gap: 24px; font-size: 15px; font-weight: 500; }
 .top nav a { text-decoration: none; }
 /* Taller tap area (about 45px) without moving the layout. */
 .top a { padding: 11px 0; margin: -11px 0; }
 .top a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Theme button: a 44px tap target; negative margins keep the bar's height. */
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -12px -10px -12px -8px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+.theme-toggle:hover { background: var(--line); }
+.theme-toggle:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .moon { display: var(--show-moon); }
+.theme-toggle .sun { display: var(--show-sun); }
 
 /* Intro */
 .intro { padding-top: clamp(32px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 104px); }
@@ -63,16 +124,16 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 .ix-name:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ix-genre, .ix-tech { color: var(--muted); }
 .ix-play { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 16px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--c); color: var(--c-ink); font-weight: 700; font-size: 15px; text-decoration: none; transition: transform 0.15s ease; }
-.ix--uq .ix-play { border-color: var(--uq-bg); }
+.ix--uq .ix-play { border-color: var(--uq-play-line); }
 .ix-play svg { width: 12px; height: 12px; flex: none; }
 .ix-play:hover { transform: translateY(-1px); }
 .ix-play:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 /* Games */
 .game { padding: clamp(64px, 9vw, 136px) 0; background: var(--bg); color: var(--fg, var(--ink)); }
-.game--scoot { --bg: var(--scoot-bg); --sub: var(--scoot-sub); --rule: rgba(20, 20, 23, 0.16); }
+.game--scoot { --bg: var(--scoot-bg); --fg: var(--scoot-fg); --sub: var(--scoot-sub); --rule: var(--scoot-rule); }
 .game--uq { --bg: var(--uq-bg); --fg: var(--uq-ink); --sub: var(--uq-sub); --rule: rgba(231, 236, 240, 0.18); }
-.game--peak { --bg: var(--peak-bg); --sub: var(--peak-sub); --rule: rgba(20, 20, 23, 0.2); }
+.game--peak { --bg: var(--peak-bg); --fg: var(--peak-fg); --sub: var(--peak-sub); --rule: var(--peak-rule); }
 .game-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; align-items: center; }
 .game-text { grid-column: 1 / span 5; }
 .game-media { grid-column: 7 / span 6; }
@@ -84,7 +145,7 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 32px; }
 .play, .btn { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px 0 20px; border: 1.5px solid transparent; border-radius: 6px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 17px; text-decoration: none; transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
 .play svg { width: 14px; height: 14px; flex: none; }
-.play:hover, .btn:hover { background: #000; transform: translateY(-1px); }
+.play:hover, .btn:hover { background: var(--ink-hover); transform: translateY(-1px); }
 .play:active, .btn:active { transform: translateY(0); }
 .play:focus-visible, .btn:focus-visible { outline: 3px solid var(--fg, var(--ink)); outline-offset: 3px; }
 .game--uq .play { background: var(--uq-lamp); color: var(--ink); }
