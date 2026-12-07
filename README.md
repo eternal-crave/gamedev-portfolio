@@ -8,7 +8,7 @@ A static one-page portfolio with three games built with AI agents, each playable
 |---|---|---|---|
 | Scoot! | `games/scoot/` | PixiJS v8, TypeScript, Vite | 1 h to the first playable, 6 days of polish (7–16 Nov 2026) |
 | Underquiet | `games/underquiet/` | JavaScript, Canvas 2D, one HTML file | 2 days (17–19 Nov 2026) |
-| Peak Claim | `games/peak-claim/` | three.js, Vite | 2 h at a game jam (20 Nov 2026) |
+| Peak Claim | `games/peak-claim/` | three.js, Vite | 2 h at a game jam (20 Nov 2026), then expanded through 27 Nov |
 
 ## What is in this repo
 
