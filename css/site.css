@@ -122,8 +122,14 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
 .intro { padding-top: clamp(32px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 104px); }
 .role { color: var(--muted); margin: 0 0 22px; }
 .intro-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px; align-items: end; }
-h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px, 6.6vw, 98px); line-height: 0.98; letter-spacing: -0.04em; max-width: 12.5ch; }
+h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px, 6.6vw, 98px); line-height: 1.04; letter-spacing: -0.04em; max-width: 12.5ch; }
 .lede { grid-column: 9 / span 4; margin: 0; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; color: var(--muted); }
+.intro .lede p { margin: 0; }
+.intro .lede p + p { margin-top: 0.7em; }
+.intro .lede strong { color: var(--ink); font-weight: 700; }
+.intro .lede a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.intro .lede a:hover { text-decoration-thickness: 2px; }
+.intro .lede a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 /* Game index: one row per game, in that game's colours */
 .index { list-style: none; margin: clamp(48px, 6vw, 88px) 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
