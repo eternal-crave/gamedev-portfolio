@@ -54,16 +54,16 @@
     --muted: #a3a3aa;
     --line: #2d2d32;
     --ink-hover: #fff;
-    --scoot-bg: #2a1f16;
+    --scoot-bg: #2e1a20;
     --scoot-sub: #d9b38c;
     --scoot-fg: #fbe3cb;
     --scoot-rule: rgba(251, 227, 203, 0.16);
-    --peak-bg: #2b1d10;
+    --peak-bg: #35240e;
     --peak-sub: #e0a96c;
     --peak-fg: #f6dfc3;
     --peak-rule: rgba(246, 223, 195, 0.18);
     --uq-play-line: rgba(235, 200, 142, 0.55);
-    --scrap-bg: #221e15;
+    --scrap-bg: #1e2518;
     --scrap-play-line: rgba(127, 224, 208, 0.55);
     --ish-bg: #231a42;
     --mcp-bg: #1a2a12;
@@ -93,16 +93,16 @@
   --muted: #a3a3aa;
   --line: #2d2d32;
   --ink-hover: #fff;
-  --scoot-bg: #2a1f16;
+  --scoot-bg: #2e1a20;
   --scoot-sub: #d9b38c;
   --scoot-fg: #fbe3cb;
   --scoot-rule: rgba(251, 227, 203, 0.16);
-  --peak-bg: #2b1d10;
+  --peak-bg: #35240e;
   --peak-sub: #e0a96c;
   --peak-fg: #f6dfc3;
   --peak-rule: rgba(246, 223, 195, 0.18);
   --uq-play-line: rgba(235, 200, 142, 0.55);
-  --scrap-bg: #221e15;
+  --scrap-bg: #1e2518;
   --scrap-play-line: rgba(127, 224, 208, 0.55);
   --ish-bg: #231a42;
   --mcp-bg: #1a2a12;
@@ -172,7 +172,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
 .theme-toggle .sun { display: var(--show-sun); }
 
 /* Intro */
-.intro { padding-top: clamp(32px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 104px); }
+.intro { padding-top: clamp(32px, 7vw, 96px); padding-bottom: clamp(40px, 4.5vw, 64px); }
 .role { color: var(--muted); margin: 0 0 22px; }
 .intro-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px; align-items: end; }
 h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px, 6.6vw, 98px); line-height: 1.04; letter-spacing: -0.04em; max-width: 12.5ch; }
@@ -206,7 +206,7 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 .ix-play:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 /* Games */
-.game { padding: clamp(64px, 9vw, 136px) 0; background: var(--bg); color: var(--fg, var(--ink)); }
+.game { padding: clamp(56px, 6vw, 96px) 0; background: var(--bg); color: var(--fg, var(--ink)); }
 .game--scoot { --bg: var(--scoot-bg); --fg: var(--scoot-fg); --sub: var(--scoot-sub); --rule: var(--scoot-rule); }
 .game--uq { --bg: var(--uq-bg); --fg: var(--uq-ink); --sub: var(--uq-sub); --rule: rgba(231, 236, 240, 0.18); }
 .game--peak { --bg: var(--peak-bg); --fg: var(--peak-fg); --sub: var(--peak-sub); --rule: var(--peak-rule); }
@@ -217,7 +217,7 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 .game--flip .game-text { grid-column: 8 / span 5; order: 2; }
 .game--flip .game-media { grid-column: 1 / span 6; order: 1; }
 .game-meta { display: flex; gap: 14px; margin: 0; color: var(--sub); font-variant-numeric: tabular-nums; }
-.game-title { margin: 12px 0 22px; font-weight: 800; font-size: clamp(48px, 5.8vw, 86px); line-height: 0.95; letter-spacing: -0.045em; }
+.game-title { margin: 12px 0 22px; font-weight: 800; font-size: clamp(44px, 4.6vw, 68px); line-height: 0.95; letter-spacing: -0.045em; }
 .pitch { margin: 0; max-width: 34ch; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 32px; }
 .play, .btn { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px 0 20px; border: 1.5px solid transparent; border-radius: 6px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 17px; text-decoration: none; transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
@@ -294,7 +294,7 @@ html { scrollbar-gutter: stable; }
 }
 
 /* Section heads: a big title on the left, a short lede on the right. */
-.sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
+.sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; align-items: end; margin-bottom: clamp(32px, 3.5vw, 48px); }
 .sec-head h2 { grid-column: 1 / span 6; margin: 0; font-weight: 800; font-size: clamp(40px, 4.6vw, 68px); line-height: 0.98; letter-spacing: -0.04em; max-width: 11ch; }
 .sec-head .lede { grid-column: 8 / span 5; }
 
@@ -315,7 +315,7 @@ html { scrollbar-gutter: stable; }
 .ship-meta .live { color: var(--accent); font-weight: 700; }
 .ship-name { display: flex; align-items: center; gap: 18px; margin: 16px 0 18px; }
 .ship-name img { flex: none; width: 72px; height: 72px; border-radius: 17px; box-shadow: 0 6px 16px -8px rgba(10, 10, 20, 0.45); }
-.ship-name h3 { margin: 0; font-weight: 800; font-size: clamp(34px, 3.4vw, 48px); line-height: 1; letter-spacing: -0.035em; }
+.ship-name h3 { margin: 0; font-weight: 800; font-size: clamp(36px, 3.8vw, 56px); line-height: 1; letter-spacing: -0.035em; }
 .ship-pitch { margin: 0; max-width: 40ch; font-size: 18px; line-height: 1.5; }
 .ship-team { margin: 14px 0 0; max-width: 52ch; color: var(--sub); font-size: 15.5px; line-height: 1.5; }
 .part-label { margin: 28px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--rule); color: var(--sub); }
@@ -436,6 +436,17 @@ html { scrollbar-gutter: stable; }
   .unity-head h2, .unity-head .lede, .repo-text, .repo-visual, .repo--cfe .repo-text, .repo--cfe .repo-visual { grid-column: 1 / -1; }
   .sec-head h2, .sec-head .lede, .ship-text, .ship-media, .ship--flip .ship-text, .ship--flip .ship-media { grid-column: 1 / -1; order: 0; }
   .ship-row { grid-template-columns: 1fr; }
+  /* Big Shipped panels: screenshots right after the pitch, before the team line and My part. */
+  .ship:not(.ship--sm) { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .ship:not(.ship--sm) .ship-text { display: contents; }
+  .ship:not(.ship--sm) .ship-meta { order: 1; }
+  .ship:not(.ship--sm) .ship-name { order: 2; }
+  .ship:not(.ship--sm) .ship-pitch { order: 3; }
+  .ship:not(.ship--sm) .ship-media { order: 4; margin: 32px 0 8px; }
+  .ship:not(.ship--sm) .ship-team { order: 5; margin-top: 24px; }
+  .ship:not(.ship--sm) .part-label { order: 6; }
+  .ship:not(.ship--sm) .part { order: 7; }
+  .ship:not(.ship--sm) .actions { order: 8; }
 }
 
 @media (max-width: 720px) {
