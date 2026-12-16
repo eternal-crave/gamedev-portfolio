@@ -165,7 +165,8 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
   /* The wider row gap keeps the icons' tap areas clear of the links below. */
   .top { row-gap: 20px; }
   .top-actions { order: 1; margin-left: auto; }
-  .top nav { order: 2; flex-basis: 100%; margin-left: 0; }
+  .top nav { order: 2; flex-basis: 100%; margin-left: 0; justify-content: space-between; gap: 12px; }
+  .top nav a { white-space: nowrap; }
 }
 .theme-toggle .moon { display: var(--show-moon); }
 .theme-toggle .sun { display: var(--show-sun); }
@@ -224,7 +225,7 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 .play:hover, .btn:hover { background: var(--ink-hover); transform: translateY(-1px); }
 .play:active, .btn:active { transform: translateY(0); }
 .play:focus-visible, .btn:focus-visible { outline: 3px solid var(--fg, var(--ink)); outline-offset: 3px; }
-.game--uq .play { background: var(--uq-lamp); color: var(--ink); }
+.game--uq .play { background: var(--uq-lamp); color: #141417; }
 .game--uq .play:hover { background: #f4d8a8; }
 .game--scrap .play { background: var(--scrap-teal); color: #141417; }
 .game--scrap .play:hover { background: #a6ebdf; }
