@@ -252,6 +252,38 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 .pair .shot:nth-child(2) { --dur: 8.4s; --delay: -3s; --lift: -12px; }
 .stack .phone { --dur: 6.2s; --delay: -2.4s; --lift: -12px; }
 
+/* Full-screen viewer (js/viewer.js): a click on a screenshot shows it whole, fitted to the screen. */
+.shot, .ix-thumb img { cursor: zoom-in; }
+.shot:focus-visible { outline: 3px solid var(--fg, var(--ink)); outline-offset: 4px; }
+html.viewer-open { overflow: hidden; }
+.viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #f4f4f1; overflow: hidden; }
+.viewer[open] { display: flex; align-items: center; justify-content: center; }
+.viewer::backdrop { background: rgba(12, 12, 14, 0.94); }
+.viewer-img { width: auto; height: auto; max-width: calc(100vw - 176px); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); border-radius: 14px; cursor: zoom-out; }
+.viewer-btn { position: absolute; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; cursor: pointer; }
+.viewer-btn:hover { background: rgba(255, 255, 255, 0.26); }
+.viewer-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.viewer-btn[hidden] { display: none; }
+.viewer-btn svg { width: 22px; height: 22px; }
+.viewer-close { top: 20px; right: 20px; }
+.viewer-prev, .viewer-next { top: 50%; translate: 0 -50%; }
+.viewer-prev { left: 24px; }
+.viewer-next { right: 24px; }
+.viewer-count { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; margin: 0; color: rgba(255, 255, 255, 0.72); font-variant-numeric: tabular-nums; }
+@keyframes viewer-in { from { opacity: 0; transform: scale(0.97); } }
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open] .viewer-img { animation: viewer-in 0.18s ease-out; }
+}
+/* Phones: the picture takes the full width; the arrows and the count sit in a row below it. */
+@media (max-width: 720px) {
+  .viewer-img { max-width: calc(100vw - 24px); max-height: calc(100vh - 160px); max-height: calc(100dvh - 160px); border-radius: 12px; }
+  .viewer-close { top: 14px; right: 14px; }
+  .viewer-prev, .viewer-next { top: auto; bottom: 18px; translate: none; }
+  .viewer-prev { left: 20px; }
+  .viewer-next { right: 20px; }
+  .viewer-count { bottom: 32px; }
+}
+
 /* Section heads: a big title on the left, a short lede on the right. */
 .sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
 .sec-head h2 { grid-column: 1 / span 6; margin: 0; font-weight: 800; font-size: clamp(40px, 4.6vw, 68px); line-height: 0.98; letter-spacing: -0.04em; max-width: 11ch; }
