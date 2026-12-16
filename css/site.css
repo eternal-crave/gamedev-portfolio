@@ -257,6 +257,8 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 .shot, .ix-thumb img { cursor: zoom-in; }
 .shot:focus-visible { outline: 3px solid var(--fg, var(--ink)); outline-offset: 4px; }
 html.viewer-open { overflow: hidden; }
+/* Keep the scrollbar's space while the viewer hides it, so the page doesn't shift sideways. */
+html { scrollbar-gutter: stable; }
 .viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #f4f4f1; overflow: hidden; }
 .viewer[open] { display: flex; align-items: center; justify-content: center; }
 .viewer::backdrop { background: rgba(12, 12, 14, 0.94); }
@@ -272,8 +274,14 @@ html.viewer-open { overflow: hidden; }
 .viewer-next { right: 24px; }
 .viewer-count { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; margin: 0; color: rgba(255, 255, 255, 0.72); font-variant-numeric: tabular-nums; }
 @keyframes viewer-in { from { opacity: 0; transform: scale(0.97); } }
+@keyframes viewer-fade-in { from { opacity: 0; } }
+@keyframes viewer-fade-out { to { opacity: 0; } }
+/* The dark backdrop fades in with the picture and out on close (js/viewer.js adds .closing),
+   so a light page doesn't flash to near-black in one frame. */
 @media (prefers-reduced-motion: no-preference) {
-  .viewer[open] .viewer-img { animation: viewer-in 0.18s ease-out; }
+  .viewer[open], .viewer[open]::backdrop { animation: viewer-fade-in 0.22s ease-out; }
+  .viewer[open] .viewer-img { animation: viewer-in 0.22s ease-out; }
+  .viewer.closing, .viewer.closing::backdrop { animation: viewer-fade-out 0.18s ease-in forwards; }
 }
 /* Phones: the picture takes the full width; the arrows and the count sit in a row below it. */
 @media (max-width: 720px) {
