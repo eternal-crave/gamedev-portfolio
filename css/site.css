@@ -195,7 +195,7 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 .ix-thumb { display: block; padding: 5px; border-radius: 10px; background: var(--c); }
 .ix-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: var(--pos); border-radius: 6px; }
 .ix-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ix-name { font-weight: 800; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.15; letter-spacing: -0.025em; text-decoration: none; }
+.ix-name { padding-block: 10px; margin-block: -10px; font-weight: 800; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.15; letter-spacing: -0.025em; text-decoration: none; }
 .ix-name:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ix-genre, .ix-tech { color: var(--muted); }
 .ix-play { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 16px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--c); color: var(--c-ink); font-weight: 700; font-size: 15px; text-decoration: none; transition: transform 0.15s ease; }
@@ -331,7 +331,9 @@ html { scrollbar-gutter: stable; }
 /* The two smaller games, side by side: text and one screenshot each. */
 .ship-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); margin-top: clamp(16px, 2vw, 24px); }
 .ship--sm { grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr); column-gap: clamp(20px, 2.4vw, 32px); margin-top: 0; padding: clamp(20px, 3vw, 40px); align-items: start; }
-.ship--sm .ship-text { grid-column: auto; }
+.ship--sm .ship-text { grid-column: auto; display: flex; flex-direction: column; align-self: stretch; }
+.ship--sm .ship-pitch { margin-bottom: 18px; }
+.ship--sm .part-line { margin-top: auto; }
 .ship--sm .ship-name { margin: 14px 0 14px; }
 .ship--sm .ship-name img { width: 56px; height: 56px; border-radius: 13px; }
 .ship--sm .ship-name h3 { font-size: clamp(28px, 2.4vw, 34px); }
@@ -360,7 +362,7 @@ html { scrollbar-gutter: stable; }
 .repo--cfe { --bg: #314d79; --fg: #ffffff; --sub: #c9d6ea; --accent: #ffffff; --rule: rgba(255, 255, 255, 0.2); --code-bg: #263d61; --code-fg: #eef3fb; --code-kw: #a9c5f0; --code-hl: #3e6299; }
 .repo--pa { --bg: #ffffff; --fg: #323232; --sub: #5c5c5c; --accent: #314d79; --rule: #e1e1da; --card: #f4f4f1; --card-line: #d3d3cb; --card-fg: #323232; --card-sub: #5c5c5c; --arrow: #6b6b70; box-shadow: inset 0 0 0 1px #e1e1da; }
 .repo-text { grid-column: 1 / span 6; }
-.repo-visual { grid-column: 8 / span 5; min-width: 0; margin: 0; }
+.repo-visual { grid-column: 8 / span 5; min-width: 0; margin: 0; position: sticky; top: 32px; }
 /* The code needs a wider column than the diagrams to fit without scrolling at 1440. */
 .repo--cfe .repo-text { grid-column: 1 / span 5; }
 .repo--cfe .repo-visual { grid-column: 7 / span 6; }
@@ -434,6 +436,7 @@ html { scrollbar-gutter: stable; }
   .spec { order: 6; }
   .about h2, .about-body { grid-column: 1 / -1; }
   .unity-head h2, .unity-head .lede, .repo-text, .repo-visual, .repo--cfe .repo-text, .repo--cfe .repo-visual { grid-column: 1 / -1; }
+  .repo-visual { position: static; }
   .sec-head h2, .sec-head .lede, .ship-text, .ship-media, .ship--flip .ship-text, .ship--flip .ship-media { grid-column: 1 / -1; order: 0; }
   .ship-row { grid-template-columns: 1fr; }
   /* Big Shipped panels: screenshots right after the pitch, before the team line and My part. */
@@ -451,6 +454,8 @@ html { scrollbar-gutter: stable; }
 
 @media (max-width: 720px) {
   .spec div { grid-template-columns: 1fr; gap: 4px; }
+  .code { font-size: 12px; }
+  .code .ln { white-space: pre-wrap; padding-left: calc(16px + 4ch); padding-right: 16px; text-indent: -4ch; }
   .ix { grid-template-columns: 84px minmax(0, 1fr) auto; column-gap: 14px; padding: 12px 0; }
   .ix-num, .ix-tech { display: none; }
   .ship--sm { grid-template-columns: minmax(0, 1fr) 38%; }
