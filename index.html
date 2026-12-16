@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Davit Khudaverdyan · AI-native Unity developer</title>
-<meta name="description" content="Three games built with AI agents in my spare time, playable in the browser, plus three public Unity projects on GitHub, two written without AI. Davit Khudaverdyan, Unity developer.">
+<meta name="description" content="Four mobile games shipped in Unity at ArmNomads, four games of my own built with AI agents and playable in the browser, and three public Unity projects on GitHub. Davit Khudaverdyan, Unity developer.">
 <link rel="canonical" href="https://eternal-crave.github.io/gamedev-portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Davit Khudaverdyan · AI-native Unity developer">
-<meta property="og:description" content="Three games built with AI agents, playable in the browser, plus three public Unity projects on GitHub, two of them written without AI.">
+<meta property="og:description" content="Four mobile games shipped in Unity at ArmNomads, four games of my own built with AI agents and playable in the browser, and three public Unity projects on GitHub.">
 <meta property="og:url" content="https://eternal-crave.github.io/gamedev-portfolio/">
-<meta property="og:image" content="https://eternal-crave.github.io/gamedev-portfolio/img/og.png?v=2">
+<meta property="og:image" content="https://eternal-crave.github.io/gamedev-portfolio/img/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,12 +26,14 @@
 <link rel="stylesheet" href="css/site.css">
 <script src="js/shots.js" defer></script>
 <script src="js/theme.js" defer></script>
+<script src="js/viewer.js" defer></script>
 </head>
 <body>
 
 <header class="wrap top">
 <a class="name" href="./">Davit Khudaverdyan</a>
 <nav aria-label="Main">
+<a href="#shipped">Shipped games</a>
 <a href="#games">AI-built games</a>
 <a href="#unity">Unity</a>
 <a href="#about">About</a>
@@ -49,28 +51,116 @@
 <div class="intro-grid">
 <h1>I build games with AI agents.</h1>
 <div class="lede">
-<p>About <strong>5 years</strong> of mobile games in Unity, the past year with AI agents writing most of my code. At ArmNomads we shipped <a href="https://play.google.com/store/apps/details?id=com.armnomads.idleweapon">Idle Sword Hero</a> and <a href="https://play.google.com/store/apps/details?id=com.armnomads.mycozypark">My Cozy Park</a> to Google Play and the App Store.</p>
-<p>I've also made <strong>10+ HTML5 playable ads</strong> in PixiJS, three.js and Cocos Creator. The three games below are my own, built in my spare time.</p>
+<p>About <strong>5 years</strong> of mobile games in Unity, the past year with AI agents writing most of my code. At ArmNomads we've shipped <a href="#shipped">four mobile games</a>; they come first below.</p>
+<p>I've also made <strong>10+ HTML5 playable ads</strong> in PixiJS, three.js and Cocos Creator, and <a href="#games">four games of my own</a> that you can play here.</p>
 </div>
+</div>
+</section>
+
+<section class="wrap shipped" id="shipped" aria-labelledby="shipped-title">
+<div class="sec-head">
+<h2 id="shipped-title">Shipped at ArmNomads</h2>
+<p class="lede">My day job is Unity mobile games. We've shipped four, and I worked on all of them; my part in each is listed with it. The two idle games are still live on Google Play and the App Store.</p>
 </div>
 
-<ol class="index" aria-label="The games">
-<li class="ix ix--scoot">
+<article class="ship ship--ish" aria-labelledby="ish-title">
+<div class="ship-text">
+<p class="ship-meta small"><span>Idle merge RPG</span><span class="live">Live on Google Play and the App Store</span></p>
+<div class="ship-name"><img src="img/ish-icon.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><h3 id="ish-title">Idle Sword Hero</h3></div>
+<p class="ship-pitch">Merge swords into stronger ones and fight through stage after stage of monsters.</p>
+<p class="ship-team">We delivered it in about 3 months as a team of 2–3, working AI-first. DDD and code reviews kept the agents' code in shape.</p>
+<p class="part-label small">My part</p>
+<ul class="part">
+<li>Gameplay, UI and editor tools, and work on the architecture</li>
+<li>SDK integrations: ads, analytics and in-app purchases</li>
+<li>Remote config and A/B tests, which I set up and tested</li>
+<li>Reviewing my teammates' code</li>
+</ul>
+<div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.armnomads.idleweapon"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 2.5h7v7M11.5 2.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Google Play<span class="sr">: Idle Sword Hero</span></a></div>
+</div>
+<div class="ship-media">
+<div class="pair">
+<img class="shot" src="img/ish-battle.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Idle Sword Hero in battle: the hero fights a crowd of monsters while swords wait on the merge board below.">
+<img class="shot" src="img/ish-pet.webp" width="720" height="1600" loading="lazy" decoding="async" alt="Idle Sword Hero's pet screen: a rabbit pet at level 2, with its stats and the button to evolve it.">
+</div>
+</div>
+</article>
+
+<article class="ship ship--mcp ship--flip" aria-labelledby="mcp-title">
+<div class="ship-text">
+<p class="ship-meta small"><span>Idle park management</span><span class="live">Live on Google Play and the App Store</span></p>
+<div class="ship-name"><img src="img/mcp-icon.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><h3 id="mcp-title">My Cozy Park</h3></div>
+<p class="ship-pitch">Grow an animal park out of a patch of forest: open enclosures, bring in animals and keep the visitors coming.</p>
+<p class="ship-team">The same team of 2–3. We switched it to AI-first development midway through.</p>
+<p class="part-label small">My part</p>
+<ul class="part">
+<li>Gameplay, UI and editor tools, and work on the architecture</li>
+<li>SDK integrations: ads, analytics and in-app purchases</li>
+<li>Reviewing my teammates' code</li>
+</ul>
+<div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.armnomads.mycozypark"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 2.5h7v7M11.5 2.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Google Play<span class="sr">: My Cozy Park</span></a></div>
+</div>
+<div class="ship-media">
+<div class="pair">
+<img class="shot" src="img/mcp-rabbits.webp" width="720" height="1280" loading="lazy" decoding="async" alt="My Cozy Park: the keeper walks past the rabbit enclosure and its pond.">
+<img class="shot" src="img/mcp-park.webp" width="720" height="1280" loading="lazy" decoding="async" alt="My Cozy Park later on: visitors queue at the ticket booth while the park grows around them.">
+</div>
+</div>
+</article>
+
+<div class="ship-row">
+<article class="ship ship--sm ship--tiny" aria-labelledby="tiny-title">
+<div class="ship-text">
+<p class="ship-meta small"><span>Cooking arcade</span></p>
+<div class="ship-name"><img src="img/tiny-icon.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><h3 id="tiny-title">Tiny Cook!</h3></div>
+<p class="ship-pitch">A tiny chef with a big knife slices oversized fruit and fills the restaurant's orders.</p>
+<p class="part-line"><b>My part</b>I integrated all of the UI and some of the gameplay.</p>
+<div class="actions"><a class="btn" href="https://www.taptap.io/app/33675462"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 2.5h7v7M11.5 2.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>TapTap<span class="sr">: Tiny Cook!</span></a></div>
+</div>
+<img class="shot" src="img/tiny-orders.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Tiny Cook!'s order screen: a strawberry cake with its three ingredients and the Start button.">
+</article>
+<article class="ship ship--sm ship--bump" aria-labelledby="bump-title">
+<div class="ship-text">
+<p class="ship-meta small"><span>Car brawler</span></p>
+<div class="ship-name"><img src="img/bump-icon.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><h3 id="bump-title">Bumper Brawl</h3></div>
+<p class="ship-pitch">Ram rival cars to pieces. Drive fast enough and Rage Mode makes every hit explode.</p>
+<p class="part-line"><b>My part</b>I built some of the features and did performance optimization.</p>
+<div class="actions"><a class="btn" href="https://www.taptap.io/app/33708007"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 2.5h7v7M11.5 2.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>TapTap<span class="sr">: Bumper Brawl</span></a></div>
+</div>
+<img class="shot" src="img/bump-crash.webp" width="720" height="1571" loading="lazy" decoding="async" alt="Bumper Brawl: the player's car rams a line of purple rival cars on a desert track.">
+</article>
+</div>
+</section>
+
+<section class="wrap own" id="games" aria-labelledby="own-title">
+<div class="sec-head">
+<h2 id="own-title">My own games</h2>
+<p class="lede">Built with AI agents in my spare time. Each one is playable right here in the browser, on a phone too.</p>
+</div>
+<ol class="index" aria-label="My own games">
+<li class="ix ix--scrap">
 <span class="ix-num small" aria-hidden="true">01</span>
+<span class="ix-thumb"><img src="img/scrap-monster.webp" width="780" height="1688" alt="" decoding="async"></span>
+<div class="ix-text"><a class="ix-name" href="#scrapworks">ScrapWorks</a><span class="ix-genre small">Idle arcade</span></div>
+<span class="ix-tech small">three.js · JavaScript</span>
+<a class="ix-play" href="games/scrapworks/"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1.5v11l10-5.5z" fill="currentColor"/></svg>Play<span class="sr"> ScrapWorks</span></a>
+</li>
+<li class="ix ix--scoot">
+<span class="ix-num small" aria-hidden="true">02</span>
 <span class="ix-thumb"><img src="img/scoot-wide.webp" width="1280" height="720" alt="" decoding="async"></span>
 <div class="ix-text"><a class="ix-name" href="#scoot">Scoot!</a><span class="ix-genre small">Puzzle</span></div>
 <span class="ix-tech small">PixiJS · TypeScript</span>
 <a class="ix-play" href="games/scoot/"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1.5v11l10-5.5z" fill="currentColor"/></svg>Play<span class="sr"> Scoot!</span></a>
 </li>
 <li class="ix ix--uq">
-<span class="ix-num small" aria-hidden="true">02</span>
+<span class="ix-num small" aria-hidden="true">03</span>
 <span class="ix-thumb"><img src="img/uq-listen.webp" width="780" height="1688" alt="" decoding="async"></span>
 <div class="ix-text"><a class="ix-name" href="#underquiet">Underquiet</a><span class="ix-genre small">Calm mining</span></div>
 <span class="ix-tech small">JavaScript · Canvas 2D</span>
 <a class="ix-play" href="games/underquiet/"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1.5v11l10-5.5z" fill="currentColor"/></svg>Play<span class="sr"> Underquiet</span></a>
 </li>
 <li class="ix ix--peak">
-<span class="ix-num small" aria-hidden="true">03</span>
+<span class="ix-num small" aria-hidden="true">04</span>
 <span class="ix-thumb"><img src="img/peak-town.webp" width="780" height="1688" alt="" decoding="async"></span>
 <div class="ix-text"><a class="ix-name" href="#peak-claim">Peak Claim</a><span class="ix-genre small">Tycoon · game jam</span></div>
 <span class="ix-tech small">three.js · Vite</span>
@@ -79,11 +169,34 @@
 </ol>
 </section>
 
-<div id="games">
+<section class="game game--scrap game--flip" id="scrapworks" aria-labelledby="scrap-title">
+<div class="wrap game-grid">
+<div class="game-text">
+<p class="game-meta small"><span>01</span><span>Idle arcade</span></p>
+<h2 class="game-title" id="scrap-title">ScrapWorks</h2>
+<p class="pitch">Drive a little recycler robot through a smoggy junkyard. Its hammer smashes TVs, fridges and buses, the press turns the scrap into cubes, and every building you raise from them clears the air a little more.</p>
+<div class="actions">
+<a class="play" href="games/scrapworks/"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1.5v11l10-5.5z" fill="currentColor"/></svg>Play ScrapWorks</a>
+<span class="hint small">One finger, or WASD</span>
+</div>
+<dl class="spec">
+<div><dt class="small">Tech</dt><dd>three.js and esbuild. Every model is built from simple shapes in code, and all the sound is synthesized.</dd></div>
+<div><dt class="small">AI</dt><dd>Built with Claude Code: about 20,000 small pieces of loose junk on the ground, stacks that topple when you break their base, and a robot whose look changes with every upgrade.</dd></div>
+</dl>
+</div>
+<div class="game-media">
+<div class="pair">
+<img class="shot" src="img/scrap-smog.webp" width="780" height="1688" loading="lazy" decoding="async" alt="ScrapWorks at the start: the little robot hauls a full backpack of scrap across the smoggy junkyard toward the press, past the Drone Pad's empty build pad.">
+<img class="shot" src="img/scrap-monster.webp" width="780" height="1688" loading="lazy" decoding="async" alt="ScrapWorks later on: the yard has turned green, and the robot, grown onto giant wheels in Monster mode, crushes junk beside a tall junk tower.">
+</div>
+</div>
+</div>
+</section>
+
 <section class="game game--scoot" id="scoot" aria-labelledby="scoot-title">
 <div class="wrap game-grid">
 <div class="game-text">
-<p class="game-meta small"><span>01</span><span>Puzzle</span></p>
+<p class="game-meta small"><span>02</span><span>Puzzle</span></p>
 <h2 class="game-title" id="scoot-title">Scoot!</h2>
 <p class="pitch">Tap a critter and it scoots off the board the way it faces. Bump into another and you lose a heart. Sleepy critters, leaf piles and a daily puzzle join as you go.</p>
 <div class="actions">
@@ -107,7 +220,7 @@
 <section class="game game--uq game--flip" id="underquiet" aria-labelledby="uq-title">
 <div class="wrap game-grid">
 <div class="game-text">
-<p class="game-meta small"><span>02</span><span>Calm mining</span></p>
+<p class="game-meta small"><span>03</span><span>Calm mining</span></p>
 <h2 class="game-title" id="uq-title">Underquiet</h2>
 <p class="pitch">A calm mining game about listening. Dig down with one thumb, then lift it: the rock answers, and pale contour lines show the ore hidden in the dark.</p>
 <div class="actions">
@@ -131,7 +244,7 @@
 <section class="game game--peak" id="peak-claim" aria-labelledby="peak-title">
 <div class="wrap game-grid">
 <div class="game-text">
-<p class="game-meta small"><span>03</span><span>Tycoon · game jam</span></p>
+<p class="game-meta small"><span>04</span><span>Tycoon · game jam</span></p>
 <h2 class="game-title" id="peak-title">Peak Claim</h2>
 <p class="pitch">Your uncle left you a whole mountain and one rusty pickaxe. Mine your way up it, process the haul in the valley, hire a crew, drive the machines and grow your cabin into a city.</p>
 <div class="actions">
@@ -151,7 +264,6 @@
 </div>
 </div>
 </section>
-</div>
 
 <section class="wrap unity" id="unity" aria-labelledby="unity-title">
 <div class="unity-head">
@@ -252,7 +364,7 @@
 <div class="about-body">
 <p>Claude Code is my main tool, with Codex for parallel jobs and second opinions; I've worked with Cursor before too. I build the setup around the agents myself: skills, project rules, and MCP connections to the Unity Editor and Blender.</p>
 <p>The agents write most of the code. I set the direction, keep the architecture clean, review what they write and playtest on a real phone.</p>
-<p>My day job is Unity at ArmNomads, on idle games built the same way and <a href="https://play.google.com/store/apps/dev?id=7195629711196823093">live on Google Play</a> and the App Store. I've also built 2D and 3D games in Cocos Creator; that work is under NDA, so it isn't shown here.</p>
+<p>At ArmNomads, the idle games above are built the same way. I've also built 2D and 3D games in Cocos Creator; that work is under NDA, so it isn't shown here.</p>
 </div>
 </div>
 </section>

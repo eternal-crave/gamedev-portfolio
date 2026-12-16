@@ -19,6 +19,26 @@
   --peak-fg: #141417;
   --peak-rule: rgba(20, 20, 23, 0.2);
   --uq-play-line: #141e28;
+  --scrap-bg: #3a3426;
+  --scrap-fg: #f4e8c9;
+  --scrap-sub: #cbbb92;
+  --scrap-teal: #7fe0d0;
+  --scrap-rule: rgba(244, 232, 201, 0.18);
+  --scrap-play-line: #3a3426;
+  --ish-bg: #2f2257;
+  --mcp-bg: #d3ecae;
+  --mcp-fg: #18300f;
+  --mcp-sub: #3d5a2a;
+  --mcp-accent: #a3460c;
+  --mcp-rule: rgba(24, 48, 15, 0.18);
+  --tiny-bg: #c6e8f8;
+  --tiny-fg: #0d2533;
+  --tiny-sub: #335a70;
+  --tiny-rule: rgba(13, 37, 51, 0.18);
+  --bump-bg: #f7d9ae;
+  --bump-fg: #2a1706;
+  --bump-sub: #6b4519;
+  --bump-rule: rgba(42, 23, 6, 0.18);
   --show-moon: block;
   --show-sun: none;
   color-scheme: light;
@@ -43,6 +63,22 @@
     --peak-fg: #f6dfc3;
     --peak-rule: rgba(246, 223, 195, 0.18);
     --uq-play-line: rgba(235, 200, 142, 0.55);
+    --scrap-bg: #221e15;
+    --scrap-play-line: rgba(127, 224, 208, 0.55);
+    --ish-bg: #231a42;
+    --mcp-bg: #1a2a12;
+    --mcp-fg: #e2f1cd;
+    --mcp-sub: #a8c48c;
+    --mcp-accent: #f0a160;
+    --mcp-rule: rgba(226, 241, 205, 0.16);
+    --tiny-bg: #0f2230;
+    --tiny-fg: #d6edf9;
+    --tiny-sub: #92b8cd;
+    --tiny-rule: rgba(214, 237, 249, 0.16);
+    --bump-bg: #2c1f0e;
+    --bump-fg: #f7e2c2;
+    --bump-sub: #d4ae78;
+    --bump-rule: rgba(247, 226, 194, 0.16);
     --show-moon: none;
     --show-sun: block;
     color-scheme: dark;
@@ -66,6 +102,22 @@
   --peak-fg: #f6dfc3;
   --peak-rule: rgba(246, 223, 195, 0.18);
   --uq-play-line: rgba(235, 200, 142, 0.55);
+  --scrap-bg: #221e15;
+  --scrap-play-line: rgba(127, 224, 208, 0.55);
+  --ish-bg: #231a42;
+  --mcp-bg: #1a2a12;
+  --mcp-fg: #e2f1cd;
+  --mcp-sub: #a8c48c;
+  --mcp-accent: #f0a160;
+  --mcp-rule: rgba(226, 241, 205, 0.16);
+  --tiny-bg: #0f2230;
+  --tiny-fg: #d6edf9;
+  --tiny-sub: #92b8cd;
+  --tiny-rule: rgba(214, 237, 249, 0.16);
+  --bump-bg: #2c1f0e;
+  --bump-fg: #f7e2c2;
+  --bump-sub: #d4ae78;
+  --bump-rule: rgba(247, 226, 194, 0.16);
   --show-moon: none;
   --show-sun: block;
   color-scheme: dark;
@@ -113,7 +165,8 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
   /* The wider row gap keeps the icons' tap areas clear of the links below. */
   .top { row-gap: 20px; }
   .top-actions { order: 1; margin-left: auto; }
-  .top nav { order: 2; flex-basis: 100%; margin-left: 0; }
+  .top nav { order: 2; flex-basis: 100%; margin-left: 0; justify-content: space-between; gap: 12px; }
+  .top nav a { white-space: nowrap; }
 }
 .theme-toggle .moon { display: var(--show-moon); }
 .theme-toggle .sun { display: var(--show-sun); }
@@ -137,6 +190,7 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 .ix--scoot { --c: var(--scoot-bg); --c-ink: var(--ink); --pos: 50% 50%; }
 .ix--uq { --c: var(--uq-bg); --c-ink: var(--uq-lamp); --pos: 50% 50%; }
 .ix--peak { --c: var(--peak-bg); --c-ink: var(--ink); --pos: 50% 55%; }
+.ix--scrap { --c: var(--scrap-bg); --c-ink: var(--scrap-teal); --pos: 50% 46%; }
 .ix-num { color: var(--muted); font-variant-numeric: tabular-nums; }
 .ix-thumb { display: block; padding: 5px; border-radius: 10px; background: var(--c); }
 .ix-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: var(--pos); border-radius: 6px; }
@@ -146,6 +200,7 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 .ix-genre, .ix-tech { color: var(--muted); }
 .ix-play { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 16px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--c); color: var(--c-ink); font-weight: 700; font-size: 15px; text-decoration: none; transition: transform 0.15s ease; }
 .ix--uq .ix-play { border-color: var(--uq-play-line); }
+.ix--scrap .ix-play { border-color: var(--scrap-play-line); }
 .ix-play svg { width: 12px; height: 12px; flex: none; }
 .ix-play:hover { transform: translateY(-1px); }
 .ix-play:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
@@ -155,6 +210,7 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 .game--scoot { --bg: var(--scoot-bg); --fg: var(--scoot-fg); --sub: var(--scoot-sub); --rule: var(--scoot-rule); }
 .game--uq { --bg: var(--uq-bg); --fg: var(--uq-ink); --sub: var(--uq-sub); --rule: rgba(231, 236, 240, 0.18); }
 .game--peak { --bg: var(--peak-bg); --fg: var(--peak-fg); --sub: var(--peak-sub); --rule: var(--peak-rule); }
+.game--scrap { --bg: var(--scrap-bg); --fg: var(--scrap-fg); --sub: var(--scrap-sub); --rule: var(--scrap-rule); }
 .game-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; align-items: center; }
 .game-text { grid-column: 1 / span 5; }
 .game-media { grid-column: 7 / span 6; }
@@ -169,8 +225,10 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 .play:hover, .btn:hover { background: var(--ink-hover); transform: translateY(-1px); }
 .play:active, .btn:active { transform: translateY(0); }
 .play:focus-visible, .btn:focus-visible { outline: 3px solid var(--fg, var(--ink)); outline-offset: 3px; }
-.game--uq .play { background: var(--uq-lamp); color: var(--ink); }
+.game--uq .play { background: var(--uq-lamp); color: #141417; }
 .game--uq .play:hover { background: #f4d8a8; }
+.game--scrap .play { background: var(--scrap-teal); color: #141417; }
+.game--scrap .play:hover { background: #a6ebdf; }
 .hint { color: var(--sub); }
 .spec { margin: 40px 0 0; border-top: 1px solid var(--rule); }
 .spec div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
@@ -179,6 +237,7 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 
 .shot { width: 100%; border-radius: 18px; box-shadow: 0 30px 60px -30px rgba(10, 10, 20, 0.45), 0 2px 6px rgba(10, 10, 20, 0.08); }
 .game--uq .shot { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.game--scrap .shot { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06); }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); align-items: start; }
 .pair .shot:nth-child(2) { margin-top: clamp(40px, 6vw, 88px); }
 .stack { position: relative; padding: 0 0 26% 12%; }
@@ -190,8 +249,94 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
 .shot { --lift: -10px; animation: float var(--dur, 7s) ease-in-out var(--delay, 0s) infinite; }
 .game--uq .shot { --delay: -1.6s; }
 .game--peak .shot { --delay: -4.2s; }
+.game--scrap .shot { --delay: -5.4s; }
 .pair .shot:nth-child(2) { --dur: 8.4s; --delay: -3s; --lift: -12px; }
 .stack .phone { --dur: 6.2s; --delay: -2.4s; --lift: -12px; }
+
+/* Full-screen viewer (js/viewer.js): a click on a screenshot shows it whole, fitted to the screen. */
+.shot, .ix-thumb img { cursor: zoom-in; }
+.shot:focus-visible { outline: 3px solid var(--fg, var(--ink)); outline-offset: 4px; }
+html.viewer-open { overflow: hidden; }
+.viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #f4f4f1; overflow: hidden; }
+.viewer[open] { display: flex; align-items: center; justify-content: center; }
+.viewer::backdrop { background: rgba(12, 12, 14, 0.94); }
+.viewer-img { width: auto; height: auto; max-width: calc(100vw - 176px); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); border-radius: 14px; cursor: zoom-out; }
+.viewer-btn { position: absolute; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; cursor: pointer; }
+.viewer-btn:hover { background: rgba(255, 255, 255, 0.26); }
+.viewer-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.viewer-btn[hidden] { display: none; }
+.viewer-btn svg { width: 22px; height: 22px; }
+.viewer-close { top: 20px; right: 20px; }
+.viewer-prev, .viewer-next { top: 50%; translate: 0 -50%; }
+.viewer-prev { left: 24px; }
+.viewer-next { right: 24px; }
+.viewer-count { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; margin: 0; color: rgba(255, 255, 255, 0.72); font-variant-numeric: tabular-nums; }
+@keyframes viewer-in { from { opacity: 0; transform: scale(0.97); } }
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open] .viewer-img { animation: viewer-in 0.18s ease-out; }
+}
+/* Phones: the picture takes the full width; the arrows and the count sit in a row below it. */
+@media (max-width: 720px) {
+  .viewer-img { max-width: calc(100vw - 24px); max-height: calc(100vh - 160px); max-height: calc(100dvh - 160px); border-radius: 12px; }
+  .viewer-close { top: 14px; right: 14px; }
+  .viewer-prev, .viewer-next { top: auto; bottom: 18px; translate: none; }
+  .viewer-prev { left: 20px; }
+  .viewer-next { right: 20px; }
+  .viewer-count { bottom: 32px; }
+}
+
+/* Section heads: a big title on the left, a short lede on the right. */
+.sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
+.sec-head h2 { grid-column: 1 / span 6; margin: 0; font-weight: 800; font-size: clamp(40px, 4.6vw, 68px); line-height: 0.98; letter-spacing: -0.04em; max-width: 11ch; }
+.sec-head .lede { grid-column: 8 / span 5; }
+
+/* Shipped at ArmNomads: the commercial Unity games, first on the page. Each panel takes its
+   colours from that game's own screens. Idle Sword Hero: its purple UI and gold coins.
+   My Cozy Park: leaf green and the keeper's orange hat. Tiny Cook!: its sky. Bumper Brawl: desert sand. */
+.shipped { padding-top: clamp(8px, 2vw, 24px); padding-bottom: clamp(72px, 9vw, 136px); }
+.ship { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; align-items: center; margin-top: clamp(16px, 2vw, 24px); padding: clamp(20px, 4.4vw, 60px); border-radius: 20px; background: var(--bg); color: var(--fg); }
+.ship--ish { --bg: var(--ish-bg); --fg: #f5f0ff; --sub: #c5b8ec; --accent: #ffc83d; --rule: rgba(245, 240, 255, 0.16); }
+.ship--mcp { --bg: var(--mcp-bg); --fg: var(--mcp-fg); --sub: var(--mcp-sub); --accent: var(--mcp-accent); --rule: var(--mcp-rule); }
+.ship--tiny { --bg: var(--tiny-bg); --fg: var(--tiny-fg); --sub: var(--tiny-sub); --accent: var(--tiny-fg); --rule: var(--tiny-rule); }
+.ship--bump { --bg: var(--bump-bg); --fg: var(--bump-fg); --sub: var(--bump-sub); --accent: var(--bump-fg); --rule: var(--bump-rule); }
+.ship-text { grid-column: 1 / span 6; }
+.ship-media { grid-column: 8 / span 5; }
+.ship--flip .ship-text { grid-column: 7 / span 6; order: 2; }
+.ship--flip .ship-media { grid-column: 1 / span 5; order: 1; }
+.ship-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; color: var(--sub); }
+.ship-meta .live { color: var(--accent); font-weight: 700; }
+.ship-name { display: flex; align-items: center; gap: 18px; margin: 16px 0 18px; }
+.ship-name img { flex: none; width: 72px; height: 72px; border-radius: 17px; box-shadow: 0 6px 16px -8px rgba(10, 10, 20, 0.45); }
+.ship-name h3 { margin: 0; font-weight: 800; font-size: clamp(34px, 3.4vw, 48px); line-height: 1; letter-spacing: -0.035em; }
+.ship-pitch { margin: 0; max-width: 40ch; font-size: 18px; line-height: 1.5; }
+.ship-team { margin: 14px 0 0; max-width: 52ch; color: var(--sub); font-size: 15.5px; line-height: 1.5; }
+.part-label { margin: 28px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--rule); color: var(--sub); }
+.part { list-style: none; margin: 0; padding: 0; }
+.part li { padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.4; }
+.ship .actions { margin-top: 28px; }
+.ship .btn { background: var(--fg); color: var(--bg); }
+.ship .btn:hover { background: var(--fg); transform: translateY(-1px); }
+.ship .btn:focus-visible { outline-color: var(--fg); }
+.ship--ish .shot { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.ship--mcp .shot { --delay: -2.2s; }
+
+/* The two smaller games, side by side: text and one screenshot each. */
+.ship-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); margin-top: clamp(16px, 2vw, 24px); }
+.ship--sm { grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr); column-gap: clamp(20px, 2.4vw, 32px); margin-top: 0; padding: clamp(20px, 3vw, 40px); align-items: start; }
+.ship--sm .ship-text { grid-column: auto; }
+.ship--sm .ship-name { margin: 14px 0 14px; }
+.ship--sm .ship-name img { width: 56px; height: 56px; border-radius: 13px; }
+.ship--sm .ship-name h3 { font-size: clamp(28px, 2.4vw, 34px); }
+.ship--sm .ship-pitch { font-size: 16.5px; }
+.part-line { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.45; }
+.part-line b { display: block; margin-bottom: 2px; color: var(--sub); font-size: 14px; font-weight: 500; }
+.ship--sm .actions { margin-top: 22px; }
+.ship--sm .shot { border-radius: 14px; }
+.ship--bump .shot { --delay: -3.6s; }
+
+/* My own games: the head and the index of the playable ones. */
+.own { padding-bottom: clamp(64px, 8vw, 120px); }
+.own .index { margin-top: 0; }
 
 /* Unity: the public repos. Each panel takes its colours from that project's own Unity scenes.
    AH-Light: fog #1c1414, walls #262626, door #594026, torch light #ffe7a0, enemy eyes red.
@@ -281,12 +426,16 @@ h1 { grid-column: 1 / span 8; margin: 0; font-weight: 800; font-size: clamp(44px
   .spec { order: 6; }
   .about h2, .about-body { grid-column: 1 / -1; }
   .unity-head h2, .unity-head .lede, .repo-text, .repo-visual, .repo--cfe .repo-text, .repo--cfe .repo-visual { grid-column: 1 / -1; }
+  .sec-head h2, .sec-head .lede, .ship-text, .ship-media, .ship--flip .ship-text, .ship--flip .ship-media { grid-column: 1 / -1; order: 0; }
+  .ship-row { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 720px) {
   .spec div { grid-template-columns: 1fr; gap: 4px; }
   .ix { grid-template-columns: 84px minmax(0, 1fr) auto; column-gap: 14px; padding: 12px 0; }
   .ix-num, .ix-tech { display: none; }
+  .ship--sm { grid-template-columns: minmax(0, 1fr) 38%; }
+  .ship-name img { width: 60px; height: 60px; border-radius: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
