@@ -47,7 +47,37 @@
     dlg.showModal();
   }
 
+  // Close with a short fade (the CSS fades the backdrop and the picture out on .closing).
+  // Without motion, or if the fade never reports its end, it closes at once.
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let closeTimer = 0;
+  function finishClose() {
+    clearTimeout(closeTimer);
+    dlg.removeEventListener('animationend', onFadeEnd);
+    dlg.classList.remove('closing');
+    if (dlg.open) dlg.close();
+  }
+  function onFadeEnd(e) {
+    if (e.target === dlg) finishClose();
+  }
+  function closeViewer() {
+    if (!dlg.open || dlg.classList.contains('closing')) return;
+    if (still.matches) {
+      dlg.close();
+      return;
+    }
+    dlg.classList.add('closing');
+    dlg.addEventListener('animationend', onFadeEnd);
+    closeTimer = setTimeout(finishClose, 300);
+  }
+  // Esc: fade out too, instead of the browser's instant close.
+  dlg.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    closeViewer();
+  });
+
   dlg.addEventListener('close', () => {
+    dlg.classList.remove('closing');
     document.documentElement.classList.remove('viewer-open');
     img.removeAttribute('src');
     if (opener && opener.isConnected && opener.tabIndex >= 0) opener.focus({ preventScroll: true });
@@ -69,6 +99,7 @@
 
   document.addEventListener('click', (e) => {
     const el = e.target.closest(`${SHOTS}, ${THUMBS}`);
+    if (el && dlg.open && dlg.classList.contains('closing')) finishClose();
     if (el && !dlg.open) open(el);
   });
 
@@ -80,7 +111,7 @@
       swiped = false;
       return;
     }
-    dlg.close();
+    closeViewer();
   });
   prev.addEventListener('click', (e) => { e.stopPropagation(); show(at - 1); });
   next.addEventListener('click', (e) => { e.stopPropagation(); show(at + 1); });
